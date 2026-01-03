@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movere Conseil | Penser, structurer, s'installer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            /* Couleurs harmonisées avec le nouveau logo */
+            --brown-deep: #2A1F18; /* Un brun plus sombre et terreux */
+            --brown-soft: #4A3728;
+            --beige-warm: #F8F5F0; /* Un beige plus crème */
+            --beige-dark: #E2D1C3;
+            --accent: #A67D5D; /* Un ton terre de sienne pour l'accentuation */
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--beige-warm);
+            color: var(--brown-deep);
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+        .hero-pattern {
+            background-color: var(--brown-deep);
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(42, 31, 24, 0.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(42, 31, 24, 0.85);
+            backdrop-blur: 6px;
+        }
+        .modal-content {
+            background-color: var(--beige-warm);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        @keyframes rotate-globe {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-rotate {
+            animation: rotate-globe 60s linear infinite;
+        }
+        .team-photo-container {
+            position: relative;
+            background-color: var(--beige-dark);
+            border: 12px solid white;
+            box-shadow: 0 25px 50px -12px rgba(42, 31, 24, 0.25);
+            transition: transform 0.3s ease;
+        }
+        .team-photo-container:hover {
+            transform: translateY(-5px);
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#E2D1C3]/40">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <!-- Nouveau Logo Intégré -->
+                <img src="https://i.postimg.cc/2y41bVdJ/Whats-App-Image-2026-01-03-at-16-09-30.jpg" alt="Logo Movere Conseil" class="logo-img rounded-md">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight text-[#2A1F18] leading-none">MOVERE</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-[#A67D5D] mt-1">Conseil</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <a href="#services" class="hover:text-[#A67D5D] transition text-[#2A1F18]">La méthode</a>
+                <a href="#parcours" class="hover:text-[#A67D5D] transition text-[#2A1F18]">Nos parcours</a>
+                <a href="#equipe" class="hover:text-[#A67D5D] transition text-[#2A1F18]">L'équipe</a>
+                <a href="#contact" class="bg-[#2A1F18] text-white px-6 py-2.5 rounded-full hover:bg-[#4A3728] transition shadow-md">Contactez-nous</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-48 pb-28 text-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-[#F8F5F0]">
+                    Penser, structurer, <br><span class="text-[#E2D1C3] italic font-light">s'installer.</span>
+                </h1>
+                <p class="text-xl text-[#E2D1C3]/90 mb-12 font-light leading-relaxed max-w-xl">
+                    Movere Conseil accompagne chaque projet de vie internationale avec rigueur et proximité. De la réflexion stratégique à votre intégration locale.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#parcours" class="bg-[#A67D5D] text-white px-10 py-5 rounded-2xl font-bold text-center hover:scale-105 transition shadow-xl text-lg">Choisir mon parcours</a>
+                    <a href="#services" class="bg-white/10 border border-white/20 text-white px-10 py-5 rounded-2xl font-bold text-center hover:bg-white/20 transition text-lg">Découvrir la méthode</a>
+                </div>
+            </div>
+            <!-- Globe Stylisé -->
+            <div class="hidden md:flex justify-center items-center relative">
+                <div class="absolute w-80 h-80 bg-[#A67D5D]/10 rounded-full blur-3xl"></div>
+                <svg width="400" height="400" viewBox="0 0 200 200" class="relative animate-rotate opacity-60">
+                    <defs>
+                        <radialGradient id="gradGlobe" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                            <stop offset="0%" style="stop-color:#F8F5F0;stop-opacity:0.1" />
+                            <stop offset="100%" style="stop-color:#A67D5D;stop-opacity:0.05" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="80" fill="url(#gradGlobe)" stroke="#E2D1C3" stroke-width="0.5" />
+                    <ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="#E2D1C3" stroke-width="0.3" opacity="0.4" />
+                    <ellipse cx="100" cy="100" rx="30" ry="80" fill="none" stroke="#E2D1C3" stroke-width="0.3" opacity="0.4" />
+                </svg>
+                <div class="absolute">
+                    <i data-lucide="globe" class="w-20 h-20 text-[#E2D1C3] opacity-20"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les 3 étapes simples -->
+    <section id="services" class="py-24 bg-white text-center">
+        <div class="max-w-6xl mx-auto px-6 mb-20">
+            <h2 class="text-4xl font-bold mb-6 text-[#2A1F18]">Une méthode claire pour tous</h2>
+            <p class="text-[#4A3728] text-lg max-w-2xl mx-auto">Parce que partir à l'étranger ne devrait pas être un casse-tête réservé aux experts.</p>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div class="group">
+                <div class="w-20 h-20 bg-[#F8F5F0] rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-[#E2D1C3] transition shadow-sm border border-[#E2D1C3]/30">
+                    <i data-lucide="search" class="text-[#2A1F18] w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">1. Analyse du projet</h3>
+                <p class="text-[#4A3728] leading-relaxed">Nous étudions ensemble vos besoins : budget, famille, travail et style de vie pour sécuriser votre décision.</p>
+            </div>
+            <div class="group">
+                <div class="w-20 h-20 bg-[#F8F5F0] rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-[#E2D1C3] transition shadow-sm border border-[#E2D1C3]/30">
+                    <i data-lucide="file-check" class="text-[#2A1F18] w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">2. Organisation</h3>
+                <p class="text-[#4A3728] leading-relaxed">Visa, fiscalité et démarches administratives. Nous préparons votre dossier pour éviter toute mauvaise surprise.</p>
+            </div>
+            <div class="group">
+                <div class="w-20 h-20 bg-[#F8F5F0] rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-[#E2D1C3] transition shadow-sm border border-[#E2D1C3]/30">
+                    <i data-lucide="map-pin" class="text-[#2A1F18] w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">3. Installation</h3>
+                <p class="text-[#4A3728] leading-relaxed">Accompagnement clé en main sur place. Logement, banque et intégration pour se sentir chez soi immédiatement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les Deux Parcours Accessibles -->
+    <section id="parcours" class="py-24 bg-[#F8F5F0]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-[#2A1F18]">Deux parcours de réussite</h2>
+                <p class="text-[#4A3728]">Choisissez l'accompagnement qui correspond à votre situation actuelle.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white p-10 rounded-[32px] card-shadow border border-[#E2D1C3]/40 flex flex-col justify-between group hover:border-[#A67D5D] transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 bg-[#F8F5F0] rounded-xl flex items-center justify-center mb-6 text-[#A67D5D]">
+                            <i data-lucide="compass" class="w-6 h-6"></i>
+                        </div>
+                        <div class="text-[#A67D5D] mb-2 uppercase text-xs font-bold tracking-widest">Parcours 1</div>
+                        <h3 class="text-2xl font-bold mb-4 italic">Je cherche ma destination</h3>
+                        <p class="text-[#4A3728] mb-8 font-light leading-relaxed">Vous voulez partir mais hésitez sur le pays ? Nous comparons le coût de la vie et les opportunités pour vous.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Comparatif des prix</li>
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Vérification des visas</li>
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Analyse culturelle</li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-5 rounded-2xl bg-[#2A1F18] text-white font-bold hover:bg-[#4A3728] transition shadow-lg text-lg">Démarrer la recherche</button>
+                </div>
+                <div class="bg-white p-10 rounded-[32px] card-shadow border border-[#E2D1C3]/40 flex flex-col justify-between group hover:border-[#A67D5D] transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 bg-[#F8F5F0] rounded-xl flex items-center justify-center mb-6 text-[#2A1F18]">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <div class="text-[#A67D5D] mb-2 uppercase text-xs font-bold tracking-widest">Parcours 2</div>
+                        <h3 class="text-2xl font-bold mb-4 italic">Je sais déjà où je vais</h3>
+                        <p class="text-[#4A3728] mb-8 font-light leading-relaxed">Votre destination est fixée ? Nous vous donnons la liste exacte des choses à faire pour une installation sereine.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Aide aux dossiers visa</li>
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Guide fiscal pays cible</li>
+                            <li class="flex items-center gap-4 text-sm"><i data-lucide="check" class="text-green-700 w-5 h-5"></i> Check-list personnalisée</li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-5 rounded-2xl border-2 border-[#2A1F18] text-[#2A1F18] font-bold hover:bg-[#2A1F18] hover:text-white transition text-lg">Organiser mon installation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Équipe ✨ -->
+    <section id="equipe" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="team-photo-container rounded-[40px] overflow-hidden group">
+                        <img src="https://i.postimg.cc/g0RN0KX0/Whats-App-Image-2026-01-03-at-16-09-30.jpg" alt="Les Associés Movere Conseil" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1543157145-f78c636d023d?q=80&w=1000&auto=format&fit=crop'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#2A1F18]/60 to-transparent flex items-end p-8">
+                            <p class="text-white font-bold italic text-lg text-shadow">Vos partenaires de confiance</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="inline-block px-4 py-1 rounded-full bg-[#F8F5F0] text-[#A67D5D] text-xs font-bold mb-6 italic tracking-wider uppercase border border-[#E2D1C3]">LES FONDATEURS</div>
+                    <h2 class="text-4xl font-bold mb-8 text-[#2A1F18]">À vos côtés pour ce nouveau chapitre</h2>
+                    <p class="text-[#4A3728] text-lg mb-6 leading-relaxed">
+                        Nous sommes les associés fondateurs de **Movere Conseil**. Notre mission est née d'un constat simple : l'expatriation mérite une structure solide et humaine.
+                    </p>
+                    <p class="text-[#4A3728] mb-8 leading-relaxed font-light">
+                        Nous allions nos expertises pour vous offrir un accompagnement transparent, accessible et sécurisé, peu importe votre profil ou votre patrimoine.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="p-5 bg-[#F8F5F0] rounded-2xl border border-[#E2D1C3] flex-1">
+                            <p class="text-[#2A1F18] font-bold">Expertise</p>
+                            <p class="text-xs text-[#4A3728]">Mobilité Globale</p>
+                        </div>
+                        <div class="p-5 bg-[#F8F5F0] rounded-2xl border border-[#E2D1C3] flex-1">
+                            <p class="text-[#2A1F18] font-bold">Valeur</p>
+                            <p class="text-xs text-[#4A3728]">Transparence totale</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section ✨ -->
+    <section id="contact" class="py-24 bg-[#2A1F18] text-[#F8F5F0] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-block p-3 bg-[#A67D5D]/20 rounded-2xl mb-6">
+                    <i data-lucide="mail" class="text-[#A67D5D] w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 italic text-[#E2D1C3]">Newsletter mensuelle</h2>
+                <h3 class="text-2xl font-semibold mb-8 text-[#E2D1C3]">Un pays, chaque mois</h3>
+                <p class="text-[#E2D1C3]/80 text-lg max-w-3xl mx-auto font-light leading-relaxed">
+                    Inscrivez-vous à notre newsletter exclusive et recevez chaque mois une analyse complète d'un pays pour votre future expatriation.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                <div class="bg-white/5 border border-white/10 p-8 rounded-[32px] backdrop-blur-sm hover:border-[#A67D5D] transition-colors duration-300 text-center">
+                    <div class="w-12 h-12 bg-[#A67D5D] rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-[#A67D5D]/20 mx-auto">
+                        <i data-lucide="map" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Un pays par mois</h4>
+                    <p class="text-[#E2D1C3]/70 text-sm leading-relaxed">Découvrez une destination en profondeur chaque mois.</p>
+                </div>
+                
+                <div class="bg-white/5 border border-white/10 p-8 rounded-[32px] backdrop-blur-sm hover:border-[#A67D5D] transition-colors duration-300 text-center">
+                    <div class="w-12 h-12 bg-[#A67D5D] rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-[#A67D5D]/20 mx-auto">
+                        <i data-lucide="bar-chart-3" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Analyse complète</h4>
+                    <p class="text-[#E2D1C3]/70 text-sm leading-relaxed">Avantages, inconvénients et opportunités détaillés.</p>
+                </div>
+                
+                <div class="bg-white/5 border border-white/10 p-8 rounded-[32px] backdrop-blur-sm hover:border-[#A67D5D] transition-colors duration-300 text-center">
+                    <div class="w-12 h-12 bg-[#A67D5D] rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-[#A67D5D]/20 mx-auto">
+                        <i data-lucide="sparkles" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Conseils exclusifs</h4>
+                    <p class="text-[#E2D1C3]/70 text-sm leading-relaxed">Tips de nos experts expatriés pour réussir votre départ.</p>
+                </div>
+            </div>
+
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto bg-white/5 p-2 rounded-[24px] border border-white/10 backdrop-blur-md">
+                <input type="email" required placeholder="Votre adresse email" class="flex-1 bg-transparent px-6 py-4 rounded-[18px] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#A67D5D]/50 text-lg">
+                <button type="submit" class="bg-[#A67D5D] text-white px-10 py-4 rounded-[18px] font-bold hover:bg-[#8B5E3C] transition-all shadow-lg active:scale-95 whitespace-nowrap text-lg">
+                    S'abonner
+                </button>
+            </form>
+            <p class="mt-8 text-center text-xs text-[#E2D1C3]/40 italic">Désinscription possible à tout moment.</p>
+        </div>
+        
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-[#A67D5D]/10 rounded-full blur-[120px]"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-[#E2D1C3]/40">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="flex items-center gap-4">
+                    <!-- Nouveau Logo Pied de Page -->
+                    <img src="https://i.postimg.cc/2y41bVdJ/Whats-App-Image-2026-01-03-at-16-09-30.jpg" alt="Logo Movere Conseil" class="h-10 w-auto rounded">
+                    <span class="text-lg font-bold text-[#2A1F18]">MOVERE CONSEIL</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8 text-sm font-medium text-[#4A3728]">
+                    <a href="javascript:void(0)" onclick="openModal('modal-mentions')" class="hover:text-[#A67D5D] transition underline underline-offset-4 decoration-[#E2D1C3]">Mentions Légales</a>
+                    <a href="javascript:void(0)" onclick="openModal('modal-rgpd')" class="hover:text-[#A67D5D] transition underline underline-offset-4 decoration-[#E2D1C3]">Politique RGPD</a>
+                    <a href="mailto:contact@movereconseil.com" class="hover:text-[#A67D5D] transition">Contact</a>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-[#F8F5F0] text-center text-xs text-[#4A3728]/60 italic">
+                Movere Conseil - Penser, structurer, s'installer. © 2024 Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-mentions" class="modal">
+        <div class="modal-content shadow-2xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold italic">Mentions Légales</h2>
+                <button onclick="closeModal('modal-mentions')" class="text-[#2A1F18] hover:text-[#A67D5D]"><i data-lucide="x"></i></button>
+            </div>
+            <div class="space-y-6 text-[#4A3728] leading-relaxed">
+                <p><strong>Éditeur :</strong> Movere Conseil, société en formation.</p>
+                <p><strong>Hébergement :</strong> Prestataire professionnel européen conforme aux normes.</p>
+                <p><strong>Propriété :</strong> L'ensemble de ce site relève de la législation sur le droit d'auteur.</p>
+                <p><strong>Activité :</strong> Conseil de gestion (APE 7022Z). Non CIF sans agrément.</p>
+            </div>
+        </div>
+    </div>
+    <div id="modal-rgpd" class="modal">
+        <div class="modal-content shadow-2xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold italic">Politique RGPD</h2>
+                <button onclick="closeModal('modal-rgpd')" class="text-[#2A1F18] hover:text-[#A67D5D]"><i data-lucide="x"></i></button>
+            </div>
+            <div class="space-y-6 text-[#4A3728] leading-relaxed">
+                <p><strong>Responsable :</strong> Movere Conseil.</p>
+                <p><strong>Données :</strong> Uniquement l'email pour la newsletter mensuelle.</p>
+                <p><strong>Finalité :</strong> Information sur l'expatriation et nos services.</p>
+                <p><strong>Droits :</strong> Accès, rectification via contact@movereconseil.com.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        function openModal(id) { document.getElementById(id).style.display = "block"; document.body.style.overflow = "hidden"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; document.body.style.overflow = "auto"; }
+        
+        window.onclick = function(e) { 
+            if (e.target.classList && e.target.classList.contains('modal')) {
+                e.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        };
+
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const input = this.querySelector('input');
+            btn.textContent = "Bienvenue !";
+            btn.classList.replace('bg-[#A67D5D]', 'bg-green-700');
+            input.value = "";
+            input.disabled = true;
+            input.placeholder = "Inscription réussie !";
+        });
+    </script>
+</body>
+</html>
